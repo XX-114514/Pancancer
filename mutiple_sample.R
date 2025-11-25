@@ -1,264 +1,108 @@
-#清空环境 加载需要的R包
-rm(list=ls())
-options(stringsAsFactors = F) 
-source('./lib.R')
+# Utility helpers for loading multi-sample single-cell datasets in common formats.
+# All loaders return a merged Seurat object with per-sample cell IDs.
 
-##10X标准格式
-dir='GSE212975_10x/'
-samples=list.files( dir )
-samples 
-sceList = lapply(samples,function(pro){ 
-  # pro=samples[1] 
-  print(pro)  
-  tmp = Read10X(file.path(dir,pro )) 
-  if(length(tmp)==2){
-    ct = tmp[[1]] 
-  }else{ct = tmp}
-  sce =CreateSeuratObject(counts =  ct ,
-                          project =  pro  ,
-                          min.cells = 5,
-                          min.features = 300 )
-  return(sce)
-}) 
+suppressPackageStartupMessages(source('./lib.R'))
 
-do.call(rbind,lapply(sceList, dim))
+#' Merge a list of Seurat objects and ensure counts reside in the default layer.
+#' @param samples list of Seurat objects
+#' @return merged Seurat object
+merge_samples <- function(samples) {
+  stopifnot(length(samples) > 0)
+  merged <- Reduce(function(x, y) merge(x = x, y = y), samples)
+  merged <- JoinLayers(merged)
+  merged
+}
 
-sce.all=merge(x=sceList[[1]],
-              y=sceList[ -1 ],
-              add.cell.ids = samples  ) 
+#' Construct a Seurat object from a count matrix with consistent defaults.
+#' @param counts matrix of raw counts
+#' @param sample_id identifier for the sample
+#' @param min_cells minimum cells per feature
+#' @param min_features minimum features per cell
+create_object <- function(counts, sample_id, min_cells = 5, min_features = 300) {
+  CreateSeuratObject(
+    counts = counts,
+    project = sample_id,
+    min.cells = min_cells,
+    min.features = min_features
+  )
+}
 
-names(sce.all@assays$RNA@layers)
-sce.all[["RNA"]]$counts 
+#' Load 10X-formatted directories (matrix.mtx + features/genes + barcodes files).
+#' @param dir path containing one or more sample folders
+#' @return merged Seurat object
+load_10x_dir <- function(dir) {
+  samples <- list.files(dir, full.names = TRUE)
+  objects <- lapply(samples, function(path) {
+    sample_id <- basename(path)
+    counts <- Read10X(path)
+    if (is.list(counts)) counts <- counts[[1]]
+    create_object(counts, sample_id)
+  })
+  merge_samples(objects)
+}
 
-# Alternate accessor function with the same result
-LayerData(sce.all, assay = "RNA", layer = "counts")
-sce.all <- JoinLayers(sce.all)
+#' Load 10X H5 files from a directory.
+#' @param dir path containing .h5 files
+#' @return merged Seurat object
+load_10x_h5 <- function(dir) {
+  samples <- list.files(dir, pattern = '\\.(h5|hdf5)$', full.names = TRUE)
+  objects <- lapply(samples, function(path) {
+    sample_id <- tools::file_path_sans_ext(basename(path))
+    counts <- Read10X_h5(path)
+    if (is.list(counts)) counts <- counts[[1]]
+    create_object(counts, sample_id)
+  })
+  merge_samples(objects)
+}
 
-dim(sce.all[["RNA"]]$counts )
+#' Load RDS files containing count matrices.
+#' @param dir directory containing RDS count matrices
+#' @param pattern optional pattern to match files
+load_rds_counts <- function(dir, pattern = '\\.(rds|RDS)$') {
+  samples <- list.files(dir, pattern = pattern, full.names = TRUE, recursive = TRUE)
+  objects <- lapply(samples, function(path) {
+    counts <- readRDS(path)
+    sample_id <- tools::file_path_sans_ext(basename(path))
+    create_object(counts, sample_id)
+  })
+  merge_samples(objects)
+}
 
-as.data.frame(sce.all@assays$RNA$counts[1:10, 1:2])
-head(sce.all@meta.data, 10)
-table(sce.all$orig.ident) 
+#' Load tab-delimited count matrices stored as gzipped text.
+#' Assumes gene IDs in first column and cells in remaining columns.
+load_txt_counts <- function(dir, pattern = 'txt') {
+  samples <- list.files(dir, pattern = pattern, full.names = TRUE)
+  objects <- lapply(samples, function(path) {
+    df <- data.table::fread(path, data.table = FALSE)
+    rownames(df) <- df[[1]]
+    df[[1]] <- NULL
+    sample_id <- tools::file_path_sans_ext(basename(path))
+    colnames(df) <- paste0(sample_id, '_', colnames(df))
+    create_object(as.matrix(df), sample_id)
+  })
+  merge_samples(objects)
+}
 
+#' Load CSV count matrices stored as gzipped files.
+#' Assumes gene IDs in first column and cells in remaining columns.
+load_csv_counts <- function(dir, pattern = '\\.(csv|csv\\.gz)$') {
+  samples <- list.files(dir, pattern = pattern, full.names = TRUE)
+  objects <- lapply(samples, function(path) {
+    df <- data.table::fread(path, data.table = FALSE)
+    rownames(df) <- df[[1]]
+    df[[1]] <- NULL
+    sample_id <- tools::file_path_sans_ext(basename(path))
+    colnames(df) <- paste0(sample_id, '_', colnames(df))
+    create_object(as.matrix(df), sample_id)
+  })
+  merge_samples(objects)
+}
 
-
-##h5格式
-#清空环境 加载需要的R包
-rm(list=ls())
-options(stringsAsFactors = F) 
-source('./lib.R')
-
-library(hdf5r)
-library(stringr)
-library(data.table)
-
-dir='GSE215120_h5/'
-samples=list.files( dir )
-samples 
-sceList = lapply(samples,function(pro){ 
-  # pro=samples[1] 
-  print(pro)  
-  tmp = Read10X_h5(file.path(dir,pro )) 
-  if(length(tmp)==2){
-    ct = tmp[[1]] 
-  }else{ct = tmp}
-  sce =CreateSeuratObject(counts =  ct ,
-                          project =  pro  ,
-                          min.cells = 5,
-                          min.features = 300 )
-  return(sce)
-}) 
-
-do.call(rbind,lapply(sceList, dim))
-
-sce.all=merge(x=sceList[[1]],
-              y=sceList[ -1 ],
-              add.cell.ids = samples  ) 
-
-names(sce.all@assays$RNA@layers)
-sce.all[["RNA"]]$counts 
-# Alternate accessor function with the same result
-LayerData(sce.all, assay = "RNA", layer = "counts")
-sce.all <- JoinLayers(sce.all)
-dim(sce.all[["RNA"]]$counts )
-
-as.data.frame(sce.all@assays$RNA$counts[1:10, 1:2])
-head(sce.all@meta.data, 10)
-table(sce.all$orig.ident) 
-
-
-
-
-#RDS文件
-rm(list=ls())
-options(stringsAsFactors = F) 
-source('scRNA_scripts/lib.R')
-
-dir='outputs/' 
-samples=list.files( dir,pattern = 'rds',full.names = T,recursive = T )
-samples 
-
-library(data.table)
-sceList = lapply(samples,function(pro){ 
-  #pro=samples[1] 
-  print(pro) 
-  ct=readRDS(pro)  
-  ct[1:4,1:4]
-  sce=CreateSeuratObject(  ct , 
-                           project =  gsub('_gex_raw_counts.rds','',
-                                           basename(pro) ) ,
-                           min.cells = 5,
-                           min.features = 300 ) 
-  return(sce)
-})
-
-do.call(rbind,lapply(sceList, dim))
-
-sce.all=merge(x=sceList[[1]],
-              y=sceList[ -1 ],
-              add.cell.ids = samples  ) 
-
-names(sce.all@assays$RNA@layers)
-sce.all[["RNA"]]$counts 
-
-# Alternate accessor function with the same result
-LayerData(sce.all, assay = "RNA", layer = "counts")
-sce.all <- JoinLayers(sce.all)
-
-
-##txt.gz格式
-#清空环境 加载需要的R包
-rm(list=ls())
-options(stringsAsFactors = F) 
-source('./lib.R')
-
-
-dir='GSE167297_txt/'
-samples=list.files( dir )
-samples 
-
-sceList = lapply(samples,function(pro){ 
-    # pro=samples[1] 
-    print(pro)  
-    ct=fread(file.path( dir ,pro),data.table = F)
-    ct[1:4,1:4]
-    rownames(ct)=ct[,1]
-    colnames(ct) = paste(gsub('_CountMatrix.txt.gz','',pro),
-                         colnames(ct) ,sep = '_')
-    ct=ct[,-1] 
-    sce =CreateSeuratObject(counts =  ct ,
-                            project =  pro  ,
-                            min.cells = 5,
-                            min.features = 300 )
-    return(sce)
-  }) 
-
-
-do.call(rbind,lapply(sceList, dim))
-
-sce.all=merge(x=sceList[[1]],
-              y=sceList[ -1 ],
-              add.cell.ids = samples  ) 
-
-names(sce.all@assays$RNA@layers)
-sce.all[["RNA"]]$counts 
-# Alternate accessor function with the same result
-LayerData(sce.all, assay = "RNA", layer = "counts")
-sce.all <- JoinLayers(sce.all)
-dim(sce.all[["RNA"]]$counts )
-
-as.data.frame(sce.all@assays$RNA$counts[1:10, 1:2])
-head(sce.all@meta.data, 10)
-table(sce.all$orig.ident) 
-
-##csv.gz格式
-#清空环境 加载需要的R包
-rm(list=ls())
-options(stringsAsFactors = F) 
-source('./lib.R')
-
-
-dir='GSE129516_csv/'
-samples=list.files( dir )
-samples 
-
-sceList = lapply(samples,function(pro){ 
-  # pro=samples[1] 
-  print(pro)  
-  ct=fread(file.path( dir ,pro),data.table = F)
-  ct[1:4,1:4]
-  rownames(ct)=ct[,1]
-  colnames(ct) = paste(gsub('_filtered_gene_bc_matrices.csv.gz','',pro),
-                       colnames(ct) ,sep = '_')
-  ct=ct[,-1] 
-  sce =CreateSeuratObject(counts =  ct ,
-                          project =  pro  ,
-                          min.cells = 5,
-                          min.features = 300 )
-  return(sce)
-}) 
-
-
-do.call(rbind,lapply(sceList, dim))
-
-sce.all=merge(x=sceList[[1]],
-              y=sceList[ -1 ],
-              add.cell.ids = samples  ) 
-
-names(sce.all@assays$RNA@layers)
-sce.all[["RNA"]]$counts 
-# Alternate accessor function with the same result
-LayerData(sce.all, assay = "RNA", layer = "counts")
-sce.all <- JoinLayers(sce.all)
-dim(sce.all[["RNA"]]$counts )
-
-as.data.frame(sce.all@assays$RNA$counts[1:10, 1:2])
-head(sce.all@meta.data, 10)
-table(sce.all$orig.ident) 
-
-#读取三个独立的文件
-#加载需要的R包
-rm(list=ls())
-options(stringsAsFactors = F) 
-source('./lib.R')
-
-library(data.table)
-library(Matrix)
-# https://hbctraining.github.io/scRNA-seq/lessons/readMM_loadData.html
-#本次的样品为smart-seq2的样品
-#将三个文件按照对应的格式分别读取进来
-mtx=readMM( "./GSE184708/GSE184708_raw_counts_gonad_all_samples_XX_XY_E10_to_E16.mtx.gz" )
-mtx[1:4,1:4]
-dim(mtx)
-
-cl=fread( "./GSE184708/GSE184708_mayere_barcodes.tsv.gz" ,
-          header = F,data.table = F )
-head(cl)
-
-rl=fread( "./GSE184708/GSE184708_mayere_genes.tsv.gz" ,
-          header = F,data.table = F )
-head(rl) 
-
-#整合矩阵信息
-colnames(mtx)=cl$V1
-rownames(mtx)=rl$V1
-
-#创建seurat对象
-sce.all=CreateSeuratObject(counts = mtx ,
-                           project = 'mouse',
-                           min.cells = 5,
-                           min.features = 300 )
-
-#进行分组
-as.data.frame(sce.all@assays$RNA$counts[1:10, 1:2])
-head(sce.all@meta.data, 10)
-table(sce.all$orig.ident)
-library(stringr)
-phe=str_split(rownames(sce.all@meta.data),'_',simplify = T)
-head(phe)
-table(phe[,2])
-sce.all$group=phe[,2]
-table(phe[,3])
-sce.all$sex=phe[,3]
-table(phe[,1])
-sce.all$orig.ident=phe[,1]
+# Example usage (uncomment and adjust paths to your data):
+# sce_10x <- load_10x_dir('GSE212975_10x')
+# sce_h5  <- load_10x_h5('GSE215120_h5')
+# sce_rds <- load_rds_counts('outputs')
+# sce_txt <- load_txt_counts('GSE167297_txt')
+# sce_csv <- load_csv_counts('GSE129516_csv')
+#
+# Each loader returns a merged Seurat object with JoinLayers already applied.
