@@ -1,15 +1,15 @@
-library(COSG)
-# devtools::install_github('genecell/COSGR')
-library(harmony)
+# Shared library imports for Seurat-based workflows
+# Run setup_environment.R to install these packages before sourcing this file.
 
+library(COSG)
+library(harmony)
 library(ggsci)
-library(dplyr) 
+library(dplyr)
 library(future)
 library(Seurat)
 library(clustree)
 library(cowplot)
 library(data.table)
-library(dplyr)
 library(ggplot2)
 library(patchwork)
 library(stringr)
