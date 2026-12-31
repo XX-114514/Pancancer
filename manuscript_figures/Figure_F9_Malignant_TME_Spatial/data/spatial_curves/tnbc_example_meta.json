@@ -1,0 +1,16 @@
+{
+  "anon_id": "TNBC_P04",
+  "n_bins_malignant": 701,
+  "n_bins_myeloid": 373,
+  "n_bins_stromal": 532,
+  "r_myeloid": 0.5109219483014078,
+  "stat_myeloid": 0.5204590461855872,
+  "r_stromal": 0.298900346654245,
+  "stat_stromal": 0.3189182730957163,
+  "rho_hyp": 1.0,
+  "stat_hyp": 1.6999999999999995,
+  "x_span_um": 11344.489440917969,
+  "y_span_um": 2168.936923980713,
+  "n_ec_cells": 2182,
+  "n_mal_cells": 26657
+}
