@@ -1,0 +1,61 @@
+order	state	label	block	lineage	denominator
+1	CD4T	CD4 T	Major lineage	CD4T	TME
+2	CD8T	CD8 T	Major lineage	CD8T	TME
+3	NKILC	NK/ILC	Major lineage	NKILC	TME
+4	B	B	Major lineage	B	TME
+5	Plasma	Plasma	Major lineage	Plasma	TME
+6	MonoMac	Mono/Mac	Major lineage	MonoMac	TME
+7	DC	DC	Major lineage	DC	TME
+8	Gran	Granulocyte/mast	Major lineage	Gran	TME
+9	FibMural	Fibroblast/mural	Major lineage	FibMural	TME
+10	EC	Endothelial	Major lineage	EC	TME
+11	CD4T_TregLike	CD4 Treg-like	CD4 T	CD4T	parent lineage
+12	CD4T_Th17	CD4 Th17	CD4 T	CD4T	parent lineage
+13	CD4T_TnTcm	CD4 Tn/Tcm	CD4 T	CD4T	parent lineage
+14	CD4T_Treg	CD4 Treg	CD4 T	CD4T	parent lineage
+15	CD8T_MemoryLike	CD8 Memory-like	CD8 T	CD8T	parent lineage
+16	CD8T_TexLike	CD8 Tex-like	CD8 T	CD8T	parent lineage
+17	CD8T_MAITLike	CD8 MAIT-like	CD8 T	CD8T	parent lineage
+18	CD8T_TemraLike	CD8 Temra-like	CD8 T	CD8T	parent lineage
+19	CD8T_TnTcm	CD8 Tn/Tcm	CD8 T	CD8T	parent lineage
+20	CD8T_TemLike	CD8 Tem-like	CD8 T	CD8T	parent lineage
+21	CD8T_TrmLike	CD8 Trm-like	CD8 T	CD8T	parent lineage
+22	NKILC_CD16NK	CD16 NK	NK/ILC	NKILC	parent lineage
+23	NKILC_CD56brightLike	CD56bright NK-like	NK/ILC	NKILC	parent lineage
+24	NKILC_ILC3Like	ILC3-like	NK/ILC	NKILC	parent lineage
+25	B_Atypical	Atypical B	B	B	parent lineage
+26	B_Naive	Naive B	B	B	parent lineage
+27	B_Memory	Memory B	B	B	parent lineage
+28	B_MemoryLike	Memory B-like	B	B	parent lineage
+29	B_GC	GC B	B	B	parent lineage
+30	B_GCLike	GC B-like	B	B	parent lineage
+31	MonoMac_AlveolarMacLike	Alveolar Mac-like	Mono/Mac	MonoMac	parent lineage
+32	MonoMac_SPP1MacLike	SPP1 Mac-like	Mono/Mac	MonoMac	parent lineage
+33	MonoMac_LAMLike	LAM-like	Mono/Mac	MonoMac	parent lineage
+34	MonoMac_MacLike	Macrophage-like	Mono/Mac	MonoMac	parent lineage
+35	MonoMac_ResidentMacLike	Resident Mac-like	Mono/Mac	MonoMac	parent lineage
+36	MonoMac_ClassicalMono	Classical mono	Mono/Mac	MonoMac	parent lineage
+37	MonoMac_NonclassicalMono	Nonclassical mono	Mono/Mac	MonoMac	parent lineage
+38	DC_ASDCLike	ASDC-like	DC	DC	parent lineage
+39	DC_cDC1	cDC1	DC	DC	parent lineage
+40	DC_cDC1Like	cDC1-like	DC	DC	parent lineage
+41	DC_LCLike	LC-like	DC	DC	parent lineage
+42	DC_pDC	pDC	DC	DC	parent lineage
+43	Gran_Mast	Mast cell	Granulocyte/mast	Gran	parent lineage
+44	Gran_Neutrophil	Neutrophil	Granulocyte/mast	Gran	parent lineage
+45	Fib_WNT4Like	WNT4 Fib-like	Fibroblast/mural	FibMural	parent lineage
+46	Mural_Pericyte	Pericyte	Fibroblast/mural	FibMural	parent lineage
+47	Mural_PericyteLike	Pericyte-like	Fibroblast/mural	FibMural	parent lineage
+48	Mural_SMC	SMC	Fibroblast/mural	FibMural	parent lineage
+49	Fib_AdventitialLike	Adventitial Fib-like	Fibroblast/mural	FibMural	parent lineage
+50	Fib_MatrixCAF	Matrix CAF	Fibroblast/mural	FibMural	parent lineage
+51	Fib_MatrixCAFLike	Matrix CAF-like	Fibroblast/mural	FibMural	parent lineage
+52	Fib_iCAFLike	iCAF-like	Fibroblast/mural	FibMural	parent lineage
+53	EC_LSECLike	LSEC-like	Endothelial	EC	parent lineage
+54	EC_Lymphatic	Lymphatic	Endothelial	EC	parent lineage
+55	EC_VenousLike	Venous-like	Endothelial	EC	parent lineage
+56	EC_TipLike	Tip-like	Endothelial	EC	parent lineage
+57	EC_Arterial	Arterial	Endothelial	EC	parent lineage
+58	EC_Venous	Venous	Endothelial	EC	parent lineage
+59	EC_ArterialLike	Arterial-like	Endothelial	EC	parent lineage
+60	EC_Capillary	Capillary	Endothelial	EC	parent lineage

@@ -1,0 +1,43 @@
+{
+ "cohort": "ici",
+ "epsilon": 0.001,
+ "primary": {
+  "samples": 119,
+  "patients": 119,
+  "cancers": {
+   "BRCA": 61,
+   "COADREAD": 22,
+   "HNSC": 28
+  },
+  "below_min": {
+   "CCRCC": 2
+  }
+ },
+ "min50": {
+  "samples": 119,
+  "patients": 119,
+  "cancers": {
+   "BRCA": 61,
+   "COADREAD": 22,
+   "HNSC": 28
+  },
+  "below_min": {
+   "CCRCC": 2
+  }
+ },
+ "with_enriched_cohorts": {
+  "samples": 217,
+  "patients": 217,
+  "cancers": {
+   "BCC/CSCC": 14,
+   "BRCA": 99,
+   "COADREAD": 22,
+   "GC": 33,
+   "HCC": 7,
+   "HNSC": 34
+  },
+  "below_min": {
+   "CCRCC": 2
+  }
+ }
+}

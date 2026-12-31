@@ -1,0 +1,35 @@
+cancer	source	exclusion	samples	patients
+BCC/CSCC	GSE123813	lineage_enriched_capture	28	14
+BRCA	GSE169246	lineage_enriched_capture	22	12
+BRCA	GSE169246	tissue_blood	48	21
+BRCA	GSE169246	tissue_lymph_node	7	4
+BRCA	GSE246613		35	35
+BRCA	GSE246613	not_pretreatment_post	68	35
+BRCA	GSE266919	lineage_enriched_capture	49	32
+BRCA	GSE266919	tissue_lymph_node	12	8
+BRCA	GSE305078		32	32
+CCRCC	GSE294109		2	2
+CCRCC	GSE294109	not_pretreatment_unknown	13	13
+COADREAD	GSE236581		22	22
+COADREAD	GSE236581	not_pretreatment_post	35	22
+COADREAD	GSE236581	tissue_blood	56	22
+COADREAD	GSE236581	tissue_lymph_node	2	2
+COADREAD	GSE236581	tissue_normal_adjacent	52	22
+COADREAD	GSE236581	tissue_unverified	1	1
+GC	GSE315928	lineage_enriched_capture	94	33
+HCC	GSE206325	lineage_enriched_capture	24	24
+HCC	GSE206325	tissue_normal_adjacent	24	24
+HCC	GSE206325	tissue_unverified	20	20
+HCC	GSE235863	lineage_enriched_capture	20	14
+HCC	GSE235863	tissue_blood	24	14
+HCC	GSE235863	tissue_normal_adjacent	2	2
+HNSC	GSE200996	lineage_enriched_capture	25	19
+HNSC	GSE286827		28	28
+HNSC	GSE286827	not_pretreatment_post	29	28
+MRC	GSE256326	not_pretreatment_unknown	9	9
+NSCLC	GSE176021	lineage_enriched_capture	15	15
+NSCLC	GSE176021	tissue_blood	3	1
+NSCLC	GSE176021	tissue_lymph_node	3	3
+NSCLC	GSE176021	tissue_normal_adjacent	12	12
+NSCLC	GSE241934	not_pretreatment_post	45	45
+metastases	GSE294273	lineage_enriched_capture	12	12

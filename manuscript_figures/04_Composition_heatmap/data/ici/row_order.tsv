@@ -1,0 +1,41 @@
+order	state	label	block	lineage	denominator
+1	TNK	T/NK	Major lineage	TNK	TME
+2	BPlasma	B/plasma	Major lineage	BPlasma	TME
+3	Myeloid	Myeloid	Major lineage	Myeloid	TME
+4	Mast	Mast	Major lineage	Mast	TME
+5	Stromal	Stromal	Major lineage	Stromal	TME
+6	Endothelial	Endothelial	Major lineage	Endothelial	TME
+7	TNK_MAIT	MAIT	T/NK	TNK	parent lineage
+8	TNK_CD4_conv	CD4 Tconv	T/NK	TNK	parent lineage
+9	TNK_CD8_ab	CD8 T	T/NK	TNK	parent lineage
+10	TNK_CD4_Treg	CD4 Treg	T/NK	TNK	parent lineage
+11	TNK_NK_CD56bright	CD56bright NK	T/NK	TNK	parent lineage
+12	TNK_NK_CD56dim	CD56dim NK	T/NK	TNK	parent lineage
+13	BPlasma_B_atypical	Atypical B	B/plasma	BPlasma	parent lineage
+14	BPlasma_B_mem	Memory B	B/plasma	BPlasma	parent lineage
+15	BPlasma_B_naive	Naive B	B/plasma	BPlasma	parent lineage
+16	BPlasma_B_GC	GC B	B/plasma	BPlasma	parent lineage
+17	BPlasma_Plasmablast	Plasmablast	B/plasma	BPlasma	parent lineage
+18	BPlasma_Plasma_IgG	IgG plasma	B/plasma	BPlasma	parent lineage
+19	BPlasma_Plasma_other	Other plasma	B/plasma	BPlasma	parent lineage
+20	Myeloid_Neutrophil	Neutrophil	Myeloid	Myeloid	parent lineage
+21	Myeloid_Mac_CXCL9_IFN	CXCL9/IFN Mac	Myeloid	Myeloid	parent lineage
+22	Myeloid_Mac_IL1B_inflam	IL1B inflammatory Mac	Myeloid	Myeloid	parent lineage
+23	Myeloid_Mac_SPP1_TREM2	SPP1/TREM2 Mac	Myeloid	Myeloid	parent lineage
+24	Myeloid_Mac_C1Q_FOLR2	C1Q/FOLR2 Mac	Myeloid	Myeloid	parent lineage
+25	Myeloid_Mac_MARCO	MARCO Mac	Myeloid	Myeloid	parent lineage
+26	Myeloid_mregDC_LAMP3	LAMP3 mregDC	Myeloid	Myeloid	parent lineage
+27	Myeloid_Mono_CD16	CD16 mono	Myeloid	Myeloid	parent lineage
+28	Myeloid_pDC	pDC	Myeloid	Myeloid	parent lineage
+29	Myeloid_Mono_CD14	CD14 mono	Myeloid	Myeloid	parent lineage
+30	Myeloid_cDC1	cDC1	Myeloid	Myeloid	parent lineage
+31	Stromal_Fib_APOD	APOD Fib	Stromal	Stromal	parent lineage
+32	Stromal_CAF_inflam	Inflammatory CAF	Stromal	Stromal	parent lineage
+33	Stromal_Fib_CCL19	CCL19 Fib	Stromal	Stromal	parent lineage
+34	Stromal_Pericyte	Pericyte	Stromal	Stromal	parent lineage
+35	Stromal_CAF_matrix	Matrix CAF	Stromal	Stromal	parent lineage
+36	Stromal_Fib_PI16	PI16 Fib	Stromal	Stromal	parent lineage
+37	Endothelial_EC_venous	Venous	Endothelial	Endothelial	parent lineage
+38	Endothelial_EC_arterial	Arterial	Endothelial	Endothelial	parent lineage
+39	Endothelial_EC_capven_COL15A1	COL15A1 cap/venous	Endothelial	Endothelial	parent lineage
+40	Endothelial_EC_tip	Tip	Endothelial	Endothelial	parent lineage

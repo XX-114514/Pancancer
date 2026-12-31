@@ -1,0 +1,16 @@
+cancer	source	capture_scope	patients	usable
+BCC	GSE123813	T_sorted	1	1.0
+BCC	GSE123813	mixed_sorts_T_enriched	10	10.0
+BRCA	GSE169246	CD45_enriched_immune	10	10.0
+BRCA	GSE246613	CD45_neg_fraction	10	8.0
+BRCA	GSE246613	CD45_pos_fraction	25	25.0
+BRCA	GSE266919	lineage_split_object	28	24.0
+BRCA	GSE305078	whole_tumor_patient_mapping_pending	32	32.0
+CCRCC	GSE294109	whole_tumor	2	0.0
+COADREAD	GSE236581	whole_tissue	22	22.0
+CSCC	GSE123813	T_sorted	4	4.0
+GC	GSE315928	T_cells_only_with_TCR	33	33.0
+HCC	GSE235863	CD45_enriched	6	6.0
+HCC	GSE235863	CD8_sorted	1	0.0
+HNSC	GSE200996	CD45_enriched	6	6.0
+HNSC	GSE286827	whole_tumor	28	28.0

@@ -1,0 +1,4 @@
+cancer	patients	samples	datasets	TME_cells	sources	top_dataset_patient_share
+BRCA	61	61	2	209400	GSE246613,GSE305078	0.5245901639344263
+COADREAD	22	22	1	59611	GSE236581	1.0
+HNSC	28	28	1	100177	GSE286827	1.0
