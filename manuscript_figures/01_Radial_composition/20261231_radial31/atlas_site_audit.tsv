@@ -1,0 +1,55 @@
+oncotree	site	origin	n
+ACRM	metastatic_site	Metastatic tumor	4
+ACRM	primary_organ_site	Primary tumor	5
+BCC	primary_organ_site	Primary tumor	4
+BLCA	primary_organ_site	Primary tumor	9
+BRCA	metastatic_site	Metastatic tumor	7
+BRCA	primary_organ_site	Primary tumor	92
+CCRCC	metastatic_site	Metastatic tumor	1
+CCRCC	primary_organ_site	Primary tumor	58
+CERVIX	primary_organ_site	Primary tumor	26
+COADREAD	primary_organ_site	Primary tumor	143
+DIFG	primary_organ_site	Primary tumor	44
+DSTAD	primary_organ_site	Primary tumor	10
+ESCC	metastatic_site	Metastatic tumor	3
+ESCC	primary_organ_site	Primary tumor	4
+GB	primary_organ_site	Primary tumor	32
+HCC	metastatic_site	Metastatic tumor	1
+HCC	primary_organ_site	Primary tumor	38
+HCC	tumour_thrombus	Other/Unknown	2
+HGSOC	metastatic_site	Metastatic tumor	6
+HGSOC	primary_organ_site	Primary tumor	7
+HGSOC	unspecified	Other/Unknown	22
+HNSC	metastatic_site	Metastatic tumor	17
+HNSC	primary_organ_site	Primary tumor	57
+IHCH	primary_organ_site	Primary tumor	24
+LUAD	metastatic_site	Metastatic tumor	17
+LUAD	primary_organ_site	Primary tumor	41
+MEL	metastatic_site	Metastatic tumor	50
+MRC	metastatic_site	Metastatic tumor	7
+MRC	primary_organ_site	Primary tumor	2
+NPC	primary_organ_site	Primary tumor	10
+NSCLC	primary_organ_site	Primary tumor	75
+OCSC	primary_organ_site	Primary tumor	27
+OS	primary_organ_site	Primary tumor	6
+OS	unspecified	Other/Unknown	15
+OVARY	metastatic_site	Metastatic tumor	1
+OVARY	primary_organ_site	Primary tumor	4
+PAAD	metastatic_site	Metastatic tumor	10
+PAAD	primary_organ_site	Primary tumor	55
+PANET	metastatic_site	Metastatic tumor	2
+PANET	primary_organ_site	Primary tumor	15
+PLMESO	primary_organ_site	Primary tumor	5
+PRAD	metastatic_site	Metastatic tumor	5
+PRAD	primary_organ_site	Primary tumor	62
+RCC	primary_organ_site	Primary tumor	8
+SKCM	metastatic_site	Metastatic tumor	1
+STAD	metastatic_site	Metastatic tumor	3
+STAD	primary_organ_site	Primary tumor	35
+STOMACH	primary_organ_site	Primary tumor	11
+THPA	metastatic_site	Metastatic tumor	10
+THPA	primary_organ_site	Primary tumor	13
+UCEC	primary_organ_site	Primary tumor	5
+UM	metastatic_site	Metastatic tumor	3
+UM	primary_organ_site	Primary tumor	6
+UM	unspecified	Other/Unknown	8
