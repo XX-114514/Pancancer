@@ -1,0 +1,30 @@
+{
+  "n_units": 1084,
+  "n_genes": 16048,
+  "min_unit_cells": 22,
+  "median_unit_cells": 1256.5,
+  "progeny": {
+    "n_features": 14,
+    "n_net_edges": 6463,
+    "n_overlap_genes": 6062,
+    "method": "mlm"
+  },
+  "cytosig": {
+    "source": "OmniPath:CytoSig (cached)",
+    "n_features": 41,
+    "n_net_edges": 199834,
+    "n_overlap_genes": 193561,
+    "method": "ulm"
+  },
+  "dorothea": {
+    "levels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "n_features": 297,
+    "n_net_edges": 32286,
+    "n_overlap_genes": 30600,
+    "method": "ulm"
+  }
+}
