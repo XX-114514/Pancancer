@@ -1,0 +1,61 @@
+cm	subCluster	majorCluster	weight	rank_in_factor	module_name
+CM01	CD4T_MemoryLike_GZMK	CD4T	0.18949684123877	1	Memory-like T cells and FOXP3 Tregs
+CM01	CD4T_Treg_FOXP3	CD4T	0.177188985331335	2	Memory-like T cells and FOXP3 Tregs
+CM01	CD8T_TemLike_PTGDR	CD8T	0.130397701305753	3	Memory-like T cells and FOXP3 Tregs
+CM01	NKILC_Unresolved_GZMK	NKILC	0.12528830003039	4	Memory-like T cells and FOXP3 Tregs
+CM01	CD8T_TexLike_ENTPD1	CD8T	0.118977259995716	5	Memory-like T cells and FOXP3 Tregs
+CM01	NKILC_Unresolved_ZNF683	NKILC	0.10404788907474	6	Memory-like T cells and FOXP3 Tregs
+CM01	CD8T_TemLike_GZMK	CD8T	0.0817574725036708	7	Memory-like T cells and FOXP3 Tregs
+CM01	CD4T_MAITLike_SLC4A10	CD4T	0.018971228419232	8	Memory-like T cells and FOXP3 Tregs
+CM01	MonoMac_Unresolved_SERPINB2	MonoMac	0.0147252692506801	9	Memory-like T cells and FOXP3 Tregs
+CM01	MonoMac_MacLike_SPP1	MonoMac	0.0127712207004369	10	Memory-like T cells and FOXP3 Tregs
+CM01	MonoMac_MicrogliaLike_CX3CR1	MonoMac	0.00941005037868879	11	Memory-like T cells and FOXP3 Tregs
+CM01	NKILC_CD56brightLike_SELL	NKILC	0.00847779510684235	12	Memory-like T cells and FOXP3 Tregs
+CM01	NKILC_Cycling_MKI67	NKILC	0.00486694875880592	13	Memory-like T cells and FOXP3 Tregs
+CM01	MonoMac_ClassicalMono_FCN1	MonoMac	0.00362101862293213	14	Memory-like T cells and FOXP3 Tregs
+CM01	CD8T_TrmLike_ZNF683	CD8T	1.35525459066191e-06	15	Memory-like T cells and FOXP3 Tregs
+CM05	NKILC_Unresolved_CRTAM	NKILC	0.106878516943453	1	Multilineage stress and immediate-early response
+CM05	NKILC_CD16NKLike_FCGR3A	NKILC	0.0908046667193378	2	Multilineage stress and immediate-early response
+CM05	B_MemoryLike_TNFSF9	B	0.0850856384901923	3	Multilineage stress and immediate-early response
+CM05	CD8T_Stress_BAG3	CD8T	0.0773295875748682	4	Multilineage stress and immediate-early response
+CM05	CD4T_TnTcm_AREG	CD4T	0.0772900929341635	5	Multilineage stress and immediate-early response
+CM05	CD8T_MemoryLike_CXCR5	CD8T	0.0731729492207494	6	Multilineage stress and immediate-early response
+CM05	CD4T_Stress_HSPA1A	CD4T	0.0709631553970689	7	Multilineage stress and immediate-early response
+CM05	CD8T_TemLike_IL7R	CD8T	0.0670834223667817	8	Multilineage stress and immediate-early response
+CM05	DC_Inflammatory_EREG	DC	0.0502373844011703	9	Multilineage stress and immediate-early response
+CM05	B_MemoryLike_HSPA1A	B	0.0442810656094518	10	Multilineage stress and immediate-early response
+CM05	CD4T_Th17_IL17A	CD4T	0.033658041729677	11	Multilineage stress and immediate-early response
+CM05	MonoMac_IEG_NR4A3	MonoMac	0.0315917991183417	12	Multilineage stress and immediate-early response
+CM05	MonoMac_MacLike_CX3CR1	MonoMac	0.0298882223099136	13	Multilineage stress and immediate-early response
+CM05	CD4T_Treg_RTKN2	CD4T	0.0295685763122259	14	Multilineage stress and immediate-early response
+CM05	CD8T_IEG_EGR3	CD8T	0.0210834369933517	15	Multilineage stress and immediate-early response
+CM09	CD4T_Treg_TNFRSF9	CD4T	0.195849292288254	1	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD8T_Cycling_MCM2	CD8T	0.121429377516249	2	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD8T_TexLike_HAVCR2	CD8T	0.111577318369552	3	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD8T_TexLike_XCL1	CD8T	0.0970012598851788	4	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD4T_TfhTphLike_IFNG	CD4T	0.0900171867040055	5	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD8T_Cycling_TOP2A	CD8T	0.0875840896683892	6	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD8T_TexLike_LAYN	CD8T	0.0611906714473304	7	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD4T_Cycling_MKI67	CD4T	0.0592805773036341	8	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	NKILC_Unresolved_ZNF683	NKILC	0.0505407035810934	9	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	MonoMac_MacLike_CXCL9	MonoMac	0.0350191230019574	10	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	NKILC_Cycling_MKI67	NKILC	0.0311368885141804	11	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	MonoMac_LAMLike_CHIT1	MonoMac	0.0233808995185672	12	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD4T_TfhTphLike_CXCL13	CD4T	0.0183201365120565	13	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	MonoMac_Unresolved_CLEC5A	MonoMac	0.00959381070887318	14	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM09	CD8T_TexLike_ENTPD1	CD8T	0.00492224965965937	15	Cycling and exhaustion-like T cells with TNFRSF9 Tregs
+CM10	NKILC_CD16NK	NKILC	0.220031497752036	1	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	MonoMac_ClassicalMono_FCN1	MonoMac	0.151854102416641	2	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD8T_TemraLike_CX3CR1	CD8T	0.124363201045213	3	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	MonoMac_NonclassicalMono_CDKN1C	MonoMac	0.0794563381513396	4	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD4T_MemoryLike_GZMK	CD4T	0.0769031336142151	5	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	Gran_Neutrophil_S100A12	Gran	0.0498674549688684	6	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	DC_CD1Cprog_FCN1	DC	0.0432109698088729	7	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD4T_TnTcm_TCF7	CD4T	0.0395189415243355	8	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	NKILC_Unresolved_CD160	NKILC	0.0340709861902258	9	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD4T_MAITLike_SLC4A10	CD4T	0.028013287057975	10	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD4T_CytotoxicLike_CX3CR1	CD4T	0.0277680115328411	11	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD8T_TemLike_PTGDR	CD8T	0.0223639316683893	12	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	NKILC_CD16NKLike_FCGR3A	NKILC	0.0196811530356044	13	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	EC_LSECLike_FCGR2B	EC	0.0177296694754136	14	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
+CM10	CD4T_MemoryLike_S1PR1	CD4T	0.0152619064387278	15	CD16 NK cells, monocytes and TEMRA-like CD8 T cells
